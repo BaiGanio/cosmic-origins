@@ -1,6 +1,6 @@
 # Brief: Cosmic Origins on BGAPI (cosmic-origins)
 
-> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #6). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
+> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #5, #6). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
 > To change it, open an issue in `BaiGanio/baiganio-platform` (template "Change request").
 > Master plan: baiganio-platform `plans/cosmic-origins/README.md` (private).
 > This brief has all you need. You do not need the platform repo.
@@ -85,6 +85,7 @@ Its fetch and normalize steps are dropped too. The import has its own repo,
 - Image `description`: optional, plain text, max 4000 characters. Only in `GET /objects/{slug}`, not in `/catalog`.
   You may show it in the detail panel. Set it as text (`textContent`), never as HTML.
 - Image hosts BGAPI accepts: `images-assets.nasa.gov`, `cdn.esahubble.org`, `cdn.esawebb.org`, `cdn.eso.org`, `storage.noirlab.edu`.
+- The machine-readable contract is `cosmic.schema.json` (copied next to this brief). The example and the rules above must match it. Each repo has a test that checks its code against it. Here the test is optional: it checks that the fields the site reads exist in the schema.
 - Scale trigger: past 20k objects or 1 MB gzip, search moves to the server (master plan §11).
 
 ## Works when
