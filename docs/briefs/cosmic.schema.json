@@ -49,6 +49,17 @@
         }
       }
     },
+    "aboutList": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
     "image": {
       "type": "object",
       "additionalProperties": false,
@@ -78,12 +89,55 @@
           "type": "string",
           "minLength": 1
         },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        },
         "description": {
           "type": [
             "string",
             "null"
           ],
           "maxLength": 4000
+        },
+        "released": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "aboutObject": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "names": {
+              "$ref": "#/$defs/aboutList"
+            },
+            "types": {
+              "$ref": "#/$defs/aboutList"
+            },
+            "distance": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            },
+            "constellations": {
+              "$ref": "#/$defs/aboutList"
+            },
+            "categories": {
+              "$ref": "#/$defs/aboutList"
+            }
+          }
         }
       }
     },

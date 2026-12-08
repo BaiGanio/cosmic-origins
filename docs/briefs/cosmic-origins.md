@@ -1,6 +1,6 @@
 # Brief: Cosmic Origins on BGAPI (cosmic-origins)
 
-> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #5, #6), 2026-12-08 (BaiGanio/baiganio-platform#7). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
+> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #5, #6), 2026-12-08 (BaiGanio/baiganio-platform#7, #8, #9). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
 > To change it, open an issue in `BaiGanio/baiganio-platform` (template "Change request").
 > Master plan: baiganio-platform `plans/cosmic-origins/README.md` (private).
 > This brief has all you need. You do not need the platform repo.
@@ -73,7 +73,11 @@ Its fetch and normalize steps are dropped too. The import has its own repo,
   "facts":   [{ "key": "diameter", "label": "Diameter", "value": "152000", "unit": "ly" }],
   "images":  [{ "url": "https://images-assets.nasa.gov/...", "thumbUrl": "...", "credit": "NASA/JPL-Caltech",
                 "license": "public-domain", "sourcePage": "https://images.nasa.gov/details/...",
-                "description": "The text of the image page." }],
+                "title": "The title of the image page.",
+                "description": "The text of the image page.",
+                "released": "2000-08-24",
+                "aboutObject": { "names": ["Messier 31", "Andromeda Galaxy"], "types": ["Local Universe : Galaxy : Type : Spiral"],
+                                 "distance": "2.5 million light years", "constellations": ["Andromeda"], "categories": ["Galaxies"] } }],
   "sources": [{ "catalog": "OpenNGC", "catalogId": "NGC0224", "license": "CC-BY-SA-4.0", "url": "https://github.com/mattiaverga/OpenNGC" }],
   "updatedAt": "2026-11-24T10:00:00Z"
 }
@@ -85,6 +89,10 @@ Its fetch and normalize steps are dropped too. The import has its own repo,
 - Every object has at least 1 image. BGAPI rejects an object with none.
 - Image `description`: optional, plain text, max 4000 characters. Only in `GET /objects/{slug}`, not in `/catalog`.
   You may show it in the detail panel. Set it as text (`textContent`), never as HTML.
+- Image `title` (max 300), `released` (`yyyy-MM-dd`) and `aboutObject` (`names`, `types`, `distance`,
+  `constellations`, `categories`): optional, plain text, only in `GET /objects/{slug}`. You may show `title`
+  as the photo caption and the others as tags. Set them as text, never as HTML. `aboutObject` describes
+  the photo, not the object: do not show it as the object's facts. NASA photos have no `aboutObject`.
 - Image hosts BGAPI accepts: `images-assets.nasa.gov`, `cdn.esahubble.org`, `cdn.esawebb.org`, `cdn.eso.org`, `storage.noirlab.edu`.
 - The machine-readable contract is `cosmic.schema.json` (copied next to this brief). The example and the rules above must match it. Each repo has a test that checks its code against it. Here the test is optional: it checks that the fields the site reads exist in the schema.
 - Scale trigger: past 20k objects or 1 MB gzip, search moves to the server (master plan §11).
