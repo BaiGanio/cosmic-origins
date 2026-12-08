@@ -44,6 +44,7 @@ NASA/ESA/ESO/NOIRLab servers. All data comes from BGAPI; there is no mock catalo
   green in all 3 engines, the app was actually loaded (`npx serve .`) and the
   changed flow exercised, **and** the handoff lists the exact manual steps the developer should click to verify.
 - Code must stay legible to a junior developer: obvious over clever.
+- **Open work.** `A2D.md` lists open platform work and loose ends. Read it at the start of a session.
 - **Platform contract.** This repo is part of the BaiGanio platform (BGAPI, Keycloak,
   the websites). `docs/briefs/<plan>.md` (one file per platform plan, e.g.
   `docs/briefs/cosmic-origins.md`) holds a contract other repos depend on: endpoints,
