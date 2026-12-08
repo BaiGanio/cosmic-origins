@@ -1,6 +1,6 @@
 # Brief: Cosmic Origins on BGAPI (cosmic-origins)
 
-> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #5, #6). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
+> Status: APPROVED 2026-11-24. Revised 2026-11-28 (BaiGanio/baiganio-platform#1, #2, #3, #4, #5, #6), 2026-12-08 (BaiGanio/baiganio-platform#7). Copied from baiganio-platform `plans/cosmic-origins/brief-cosmic-origins.md`. Do not edit it here.
 > To change it, open an issue in `BaiGanio/baiganio-platform` (template "Change request").
 > Master plan: baiganio-platform `plans/cosmic-origins/README.md` (private).
 > This brief has all you need. You do not need the platform repo.
@@ -60,6 +60,7 @@ Its fetch and normalize steps are dropped too. The import has its own repo,
 | `GET /objects/{slug}` → object | everyone |
 | `POST /import` → `{ inserted, updated, rejected }` | `cosmic-importer` only |
 | `DELETE /objects/{slug}` → 204 | `cosmic-importer` only |
+| `DELETE /objects?all=true` → `{ deleted }` | `cosmic-importer` only |
 
 **Object shape** (also the new UAO model in `src/models/UniversalAstronomicalObject.js`):
 

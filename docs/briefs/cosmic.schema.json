@@ -280,6 +280,19 @@
         }
       }
     },
+    "deleteAllResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deleted"
+      ],
+      "properties": {
+        "deleted": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "catalogItem": {
       "type": "object",
       "additionalProperties": false,
